@@ -1,0 +1,113 @@
+# blastradius-os .gitignore
+# started from github template, hacked to death by me -- 2024-11-03
+# TODO: ask Reza about the diagram cache format before adding more here
+
+# ==== python ====
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.Python
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+
+# ==== venv / local envs ====
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+env/
+ENV/
+
+# ==== secrets — DO NOT COMMIT THESE AGAIN (looking at you, past me) ====
+secrets.json
+secrets.yaml
+secrets.local.*
+*.pem
+*.key
+*.p12
+config.local.py
+local_settings.py
+# Fatima said this is fine to commit but it is NOT fine
+#credentials.json
+
+# ==== ATF / siting diagram caches ====
+# these get huge fast, CR-2291 is tracking a proper cache invalidation strategy
+diagrams/cache/
+diagrams/generated/
+diagrams/exports/*.pdf
+diagrams/exports/*.dxf
+*.atf_cache
+*.sitegen
+*.blastcache
+siting_output/
+distance_tables/rendered/
+# legacy scratch dir from v0.2 — do not remove, Dmitri has files here still
+scratch/atf_legacy/
+
+# ==== spreadsheet nightmares (the whole reason this platform exists) ====
+uploads/raw_excel/
+*.xlsm
+# ~$*.xlsx  <-- actually these are lock files, keep ignoring
+~$*.xls*
+~$*.doc*
+uploads/tmp/
+
+# ==== node (dashboard frontend) ====
+node_modules/
+.npm/
+.yarn/
+dist/
+.next/
+out/
+
+# ==== OS garbage ====
+.DS_Store
+Thumbs.db
+desktop.ini
+.Spotlight-V100
+.Trashes
+
+# ==== editors ====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ==== docker ====
+.docker/
+docker-compose.override.yml
+
+# ==== logs ====
+logs/
+*.log
+npm-debug.log*
+celery*.log
+# 不要问我为什么 there are celery logs in three different places
+
+# ==== coverage / test artifacts ====
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+nosetests.xml
+test-results/
+
+# ==== misc generated ====
+*.bak
+*.orig
+*.tmp
+.cache/
+.hypothesis/
+instance/

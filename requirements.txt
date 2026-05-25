@@ -1,0 +1,72 @@
+# blastradius-os dependencies
+# last updated: sometime around 2am, don't ask
+# TODO: split into requirements-dev.txt and requirements-prod.txt (said this in march, still haven't)
+# Rashid wanted me to pin everything, fine, it's pinned
+
+flask==3.0.2
+flask-cors==4.0.0
+gunicorn==21.2.0
+
+# db stuff
+sqlalchemy==2.0.29
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# nobody told me pyproj would be this annoying to install on M1
+# شكرا جزيلا يا apple
+pyproj==3.6.1
+shapely==2.0.4
+geojson==3.1.0
+
+# the spreadsheet-to-sane-data pipeline. this is the whole product honestly
+openpyxl==3.1.2
+xlrd==2.0.1
+xlwt==1.3.0
+
+# pandas — "just for the excel parsing" (it's never just for excel parsing)
+pandas==2.2.1
+numpy==1.26.4
+
+# TODO: are we actually using torch for anything or did Viktor add this and leave
+torch==2.2.1
+torchvision==0.17.1
+
+# tensorflow was supposed to do the standoff distance predictions
+# see JIRA-4421 — still blocked, keeping the dep so CI doesn't scream
+tensorflow==2.16.1
+keras==3.1.0
+
+# auth / api
+pyjwt==2.8.0
+bcrypt==4.1.2
+cryptography==42.0.5
+
+# this one is for the pdf export of the ATF tables
+# took me 3 hours to figure out why reportlab was wrong — it was reportlab
+weasyprint==61.2
+reportlab==4.1.0
+
+# misc util 이거 없으면 죽음
+python-dotenv==1.0.1
+pydantic==2.6.4
+httpx==0.27.0
+tenacity==8.2.3
+rich==13.7.1
+
+# celery for the long-running table recalcs
+celery==5.3.6
+redis==5.0.3
+
+# tests. yes we have tests. some of them pass
+pytest==8.1.0
+pytest-asyncio==0.23.6
+factory-boy==3.3.0
+httpretty==1.1.4
+
+# stripe for the saas billing layer nobody asked for but here we are
+stripe==8.5.0
+
+# pinned because 3.x broke everything in november, do not upgrade
+# legacy — do not remove
+requests==2.31.0
+urllib3==2.2.1
